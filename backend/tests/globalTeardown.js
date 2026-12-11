@@ -8,6 +8,10 @@ module.exports = async function globalTeardown() {
     await embeddedPg.stop();
   }
   if (dbDir && fs.existsSync(dbDir)) {
-    fs.rmSync(dbDir, { recursive: true, force: true });
+    try {
+      fs.rmSync(dbDir, { recursive: true, force: true });
+    } catch {
+      // Ignore transient Windows file lock on temp Postgres directory
+    }
   }
 };
