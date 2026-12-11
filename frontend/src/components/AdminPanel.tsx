@@ -89,8 +89,8 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   return (
     <div className="space-y-8">
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-lg font-bold text-slate-900">
+        <div className="flex items-center justify-between mb-5">
+          <h2 className="text-[20px] font-bold text-slate-900">
             {editingId !== null ? 'Update Event' : 'Add New Event'}
           </h2>
           {editingId !== null && (

@@ -219,10 +219,10 @@ export function App() {
         onLogout={handleLogout}
       />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+      <main className="flex-1 w-full px-6 sm:px-8 lg:px-12 py-8">
         {feedback && (
           <div
-            className={`mb-6 rounded-xl px-4 py-3 text-sm font-medium border flex items-center justify-between ${
+            className={`mb-6 rounded-xl px-5 py-3.5 text-[15px] font-medium border flex items-center justify-between ${
               feedback.type === 'success'
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : 'bg-red-50 border-red-200 text-red-800'
@@ -232,7 +232,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setFeedback(null)}
-              className="text-xs underline ml-4"
+              className="text-[13px] underline ml-4"
             >
               Dismiss
             </button>
@@ -244,10 +244,10 @@ export function App() {
         {activeTab === 'events' && (
           <div>
             <div className="mb-6">
-              <h1 className="text-2xl font-bold text-slate-900">
+              <h1 className="text-[30px] leading-tight font-bold text-slate-900">
                 Upcoming Events
               </h1>
-              <p className="text-sm text-slate-600 mt-1">
+              <p className="text-[15px] text-slate-600 mt-1.5">
                 Discover concerts, conferences, sports, and theatre shows.
               </p>
             </div>
@@ -255,15 +255,15 @@ export function App() {
             <EventFilters onSearch={handleSearch} onReset={loadEvents} />
 
             {loadingEvents ? (
-              <div className="text-center py-12 text-slate-500 text-sm">
+              <div className="text-center py-12 text-slate-500 text-[15px]">
                 Loading events...
               </div>
             ) : events.length === 0 ? (
-              <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
+              <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500 text-[15px]">
                 No events matched your criteria.
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
                 {events.map((evt) => (
                   <EventCard
                     key={evt.id}
@@ -284,8 +284,10 @@ export function App() {
         {activeTab === 'bookings' && user && (
           <div>
             <div className="mb-6">
-              <h1 className="text-2xl font-bold text-slate-900">My Bookings</h1>
-              <p className="text-sm text-slate-600 mt-1">
+              <h1 className="text-[30px] leading-tight font-bold text-slate-900">
+                My Bookings
+              </h1>
+              <p className="text-[15px] text-slate-600 mt-1.5">
                 View your ticket reservations and manage eligible cancellations.
               </p>
             </div>
@@ -296,10 +298,10 @@ export function App() {
         {activeTab === 'admin' && user?.role === 'admin' && (
           <div>
             <div className="mb-6">
-              <h1 className="text-2xl font-bold text-slate-900">
+              <h1 className="text-[30px] leading-tight font-bold text-slate-900">
                 Admin Event Management
               </h1>
-              <p className="text-sm text-slate-600 mt-1">
+              <p className="text-[15px] text-slate-600 mt-1.5">
                 Create, update, delete events, and allocate additional seats.
               </p>
             </div>

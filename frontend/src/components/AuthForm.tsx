@@ -32,7 +32,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ onSuccess }) => {
   };
 
   return (
-    <div className="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mt-6">
+    <div className="max-w-lg mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-7 sm:p-8 mt-8">
       <div className="flex rounded-lg bg-slate-100 p-1 mb-6">
         <button
           type="button"

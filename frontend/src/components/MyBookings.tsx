@@ -42,16 +42,16 @@ export const MyBookings: React.FC<MyBookingsProps> = ({
             key={booking.id}
             className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
           >
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-base font-bold text-slate-900">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h3 className="text-[18px] font-bold text-slate-900">
                   {booking.event_name}
                 </h3>
-                <span className="text-xs font-mono text-slate-500">
+                <span className="text-[13px] font-mono text-slate-500">
                   ({booking.event_code})
                 </span>
                 <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${
+                  className={`inline-flex items-center px-3 py-0.5 rounded-full text-[13px] font-medium capitalize ${
                     booking.status === 'confirmed'
                       ? 'bg-emerald-50 text-emerald-700'
                       : 'bg-slate-100 text-slate-600'
@@ -61,12 +61,12 @@ export const MyBookings: React.FC<MyBookingsProps> = ({
                 </span>
               </div>
 
-              <p className="text-sm text-slate-600">
+              <p className="text-[15px] text-slate-600">
                 {booking.venue} •{' '}
                 {new Date(booking.event_date).toLocaleString()}
               </p>
 
-              <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-slate-500 pt-1">
+              <div className="flex flex-wrap gap-x-6 gap-y-1 text-[14px] text-slate-500 pt-1">
                 <span>
                   Tickets:{' '}
                   <strong className="text-slate-800">{booking.tickets}</strong>
