@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { authenticate, requireAdmin } from '../middleware/authMiddleware';
+import { book } from '../controllers/bookingController';
 import {
   addSeats,
   create,
@@ -17,5 +18,6 @@ router.post('/', authenticate, requireAdmin, create);
 router.put('/:id', authenticate, requireAdmin, update);
 router.delete('/:id', authenticate, requireAdmin, remove);
 router.post('/:id/add-seats', authenticate, requireAdmin, addSeats);
+router.post('/:id/book', authenticate, book);
 
 export default router;
