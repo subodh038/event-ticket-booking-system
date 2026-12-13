@@ -14,8 +14,8 @@ A full-stack Event Ticket Booking System built with Test-Driven Development (Red
 
 ## Live Demo
 
-- **Frontend (Vercel)**: `https://<your-vercel-app>.vercel.app` *(placeholder — replace after deployment)*
-- **Backend API (Render)**: `https://<your-render-service>.onrender.com/api/health` *(placeholder — replace after deployment)*
+- **Frontend (Vercel)**: https://event-ticket-booking-systemm.vercel.app/
+- **Backend Health (Render)**: https://eventhub-backend-xaeu.onrender.com/api/health
 
 ---
 
@@ -74,7 +74,7 @@ A full-stack Event Ticket Booking System built with Test-Driven Development (Red
    ```sql
    -- Tables created: users, events, bookings
    ```
-3. Configure `backend/.env` based on `backend/.env.example`:
+3. Configure `backend/.env` based on `backend/env.example`:
    ```env
    PORT=5000
    DATABASE_URL=postgresql://postgres:postgres@localhost:5432/ticket_booking
@@ -162,7 +162,13 @@ npm run dev
 
 ## Application Screenshots
 
-### Upcoming Events Dashboard & Search
+### Upcoming Events Dashboard (1920×1080)
+![Events Dashboard 1920x1080](screenshots/events-dashboard-1920x1080.png)
+
+### Upcoming Events Dashboard (1366×768)
+![Events Dashboard 1366x768](screenshots/events-dashboard-1366x768.png)
+
+### Upcoming Events Dashboard (Default)
 ![Events Dashboard](screenshots/events-dashboard.png)
 
 ---
