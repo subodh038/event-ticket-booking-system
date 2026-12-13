@@ -13,8 +13,13 @@ export function App() {
     localStorage.getItem('tb_token')
   );
   const [user, setUser] = useState<User | null>(() => {
-    const raw = localStorage.getItem('tb_user');
-    return raw ? (JSON.parse(raw) as User) : null;
+    try {
+      const raw = localStorage.getItem('tb_user');
+      return raw ? (JSON.parse(raw) as User) : null;
+    } catch {
+      localStorage.removeItem('tb_user');
+      return null;
+    }
   });
 
   const [activeTab, setActiveTab] = useState<ActiveTab>('events');
@@ -34,7 +39,7 @@ export function App() {
     setLoadingEvents(true);
     try {
       const data = await api.listEvents();
-      setEvents(data.events);
+      setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (err) {
       showMessage(
         'error',
@@ -95,7 +100,7 @@ export function App() {
     setFeedback(null);
     try {
       const data = await api.searchEvents(params);
-      setEvents(data.events);
+      setEvents(Array.isArray(data?.events) ? data.events : []);
     } catch (err) {
       showMessage(
         'error',
