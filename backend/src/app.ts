@@ -32,6 +32,8 @@ const corsOptions: cors.CorsOptions = {
     callback(new ForbiddenError('CORS_ORIGIN is not configured'));
   },
   credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
 };
 
 app.use(cors(corsOptions));
