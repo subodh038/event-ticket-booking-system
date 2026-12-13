@@ -1,6 +1,12 @@
 import { BookingItem, EventItem, EventSearchParams, User } from '../types';
 
-const API_BASE = '/api';
+const rawApiUrl = import.meta.env.VITE_API_URL?.trim();
+const normalizedBase = rawApiUrl ? rawApiUrl.replace(/\/+$/, '') : '';
+const API_BASE = normalizedBase
+  ? normalizedBase.endsWith('/api')
+    ? normalizedBase
+    : `${normalizedBase}/api`
+  : '/api';
 
 async function request<T>(
   path: string,

@@ -1,18 +1,29 @@
 import fs from 'fs';
 import path from 'path';
-import { Pool, PoolClient, QueryResult, QueryResultRow } from 'pg';
+import { Pool, PoolClient, PoolConfig, QueryResult, QueryResultRow } from 'pg';
 import { env } from './env';
 
 let pool: Pool | null = null;
+
+function buildPoolConfig(): PoolConfig {
+  const connectionString = process.env.DATABASE_URL || env.databaseUrl;
+  const requiresSsl =
+    env.isProduction ||
+    connectionString.includes('sslmode=require') ||
+    connectionString.includes('neon.tech');
+
+  return {
+    connectionString,
+    ...(requiresSsl ? { ssl: { rejectUnauthorized: false } } : {}),
+  };
+}
 
 /**
  * Returns a singleton PostgreSQL connection pool.
  */
 export function getPool(): Pool {
   if (!pool) {
-    pool = new Pool({
-      connectionString: process.env.DATABASE_URL || env.databaseUrl,
-    });
+    pool = new Pool(buildPoolConfig());
   }
   return pool;
 }
@@ -61,7 +72,9 @@ export async function withTransaction<T>(
  * Initializes database tables from schema.sql.
  */
 export async function initializeDatabase(): Promise<void> {
-  const schemaPath = path.resolve(__dirname, '../db/schema.sql');
+  const compiledPath = path.resolve(__dirname, '../db/schema.sql');
+  const sourcePath = path.resolve(__dirname, '../../src/db/schema.sql');
+  const schemaPath = fs.existsSync(compiledPath) ? compiledPath : sourcePath;
   const schemaSql = fs.readFileSync(schemaPath, 'utf-8');
   await getPool().query(schemaSql);
 }

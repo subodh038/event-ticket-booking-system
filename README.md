@@ -12,6 +12,60 @@ A full-stack Event Ticket Booking System built with Test-Driven Development (Red
 
 ---
 
+## Live Demo
+
+- **Frontend (Vercel)**: `https://<your-vercel-app>.vercel.app` *(placeholder — replace after deployment)*
+- **Backend API (Render)**: `https://<your-render-service>.onrender.com/api/health` *(placeholder — replace after deployment)*
+
+---
+
+## Production Architecture
+
+- **Frontend**: Hosted on **Vercel** (`frontend/`), built with `npm run build` (`tsc && vite build`), communicating with the backend via `VITE_API_URL`. SPA routing is configured in [frontend/vercel.json](frontend/vercel.json).
+- **Backend**: Hosted on **Render** (`backend/`), built with `npm install && npm run build` and started with `npm start` (`node dist/server.js`). Blueprint configuration is provided in [render.yaml](render.yaml).
+- **Database**: Hosted on **Neon PostgreSQL**, connected via `DATABASE_URL` with SSL enabled automatically in production (`backend/src/config/database.ts`). `embedded-postgres` is strictly a `devDependency` for local development and automated tests.
+
+### Required Production Environment Variables
+
+#### Backend (Render)
+| Variable | Example / Description |
+| :--- | :--- |
+| `NODE_ENV` | `production` |
+| `PORT` | `5000` (or Render's injected `PORT`) |
+| `DATABASE_URL` | `postgresql://<user>:<password>@<neon-host>/<dbname>?sslmode=require` |
+| `JWT_SECRET` | Long, cryptographically random secret string |
+| `JWT_EXPIRES_IN` | `24h` |
+| `CORS_ORIGIN` | `https://<your-vercel-app>.vercel.app` (comma-separated if multiple origins) |
+
+#### Frontend (Vercel)
+| Variable | Example / Description |
+| :--- | :--- |
+| `VITE_API_URL` | `https://<your-render-service>.onrender.com` |
+
+---
+
+## Production Deployment Instructions
+
+### 1. Neon PostgreSQL
+1. Create a Neon project and database (e.g., `ticket_booking`).
+2. Copy the pooled or direct PostgreSQL connection string (`sslmode=require`).
+3. Schema initialization (`users`, `events`, `bookings`) runs automatically on backend startup via `backend/src/db/schema.sql`, or you can execute `backend/src/db/schema.sql` directly in the Neon SQL Editor.
+
+### 2. Backend on Render
+1. Connect your GitHub repository to Render and create a **Web Service** (or use `render.yaml` Blueprint) with Root Directory `backend`.
+2. Set Build Command: `npm install && npm run build`
+3. Set Start Command: `npm start`
+4. Set Health Check Path: `/api/health`
+5. Add all required backend environment variables (`NODE_ENV`, `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`).
+
+### 3. Frontend on Vercel
+1. Import the repository in Vercel and set Root Directory to `frontend`.
+2. Framework Preset: **Vite**, Build Command: `npm run build`, Output Directory: `dist`.
+3. Add Environment Variable `VITE_API_URL` pointing to your Render backend URL.
+4. Deploy and update `CORS_ORIGIN` on Render with your final Vercel domain.
+
+---
+
 ## Database Setup Instructions
 
 ### Option A: Using an existing PostgreSQL server

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "dev:embedded": "tsx src/devEmbeddedServer.ts",
-    "build": "tsc",
+    "build": "tsc && node -e \"require('fs').mkdirSync('dist/db',{recursive:true});require('fs').copyFileSync('src/db/schema.sql','dist/db/schema.sql')\"",
     "start": "node dist/server.js",
     "test": "jest --runInBand --verbose",
     "test:report": "jest --runInBand --verbose --json --outputFile=test-results.json",
