@@ -14,8 +14,8 @@ A full-stack Event Ticket Booking System built with Test-Driven Development (Red
 
 ## Live Demo
 
-- **Frontend (Vercel)**: `https://<your-vercel-app>.vercel.app` *(placeholder — replace after deployment)*
-- **Backend API (Render)**: `https://<your-render-service>.onrender.com/api/health` *(placeholder — replace after deployment)*
+- Frontend: https://event-ticket-booking-systemm.vercel.app/
+- Backend: https://eventhub-backend-xaeu.onrender.com/api/health
 
 ---
 
