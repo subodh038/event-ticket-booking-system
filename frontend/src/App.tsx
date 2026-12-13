@@ -222,11 +222,10 @@ export function App() {
       <main className="flex-1 w-full px-6 sm:px-8 lg:px-12 py-8">
         {feedback && (
           <div
-            className={`mb-6 rounded-xl px-5 py-3.5 text-[15px] font-medium border flex items-center justify-between ${
-              feedback.type === 'success'
+            className={`mb-6 rounded-xl px-5 py-3.5 text-[15px] font-medium border flex items-center justify-between ${feedback.type === 'success'
                 ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
                 : 'bg-red-50 border-red-200 text-red-800'
-            }`}
+              }`}
           >
             <span>{feedback.message}</span>
             <button
